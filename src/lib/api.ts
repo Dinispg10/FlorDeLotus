@@ -2,6 +2,7 @@ import { supabase } from "./supabase";
 import {
   CONFIGURACOES_PADRAO,
   DIAS_DA_SEMANA,
+  STATUS_AGENDAMENTO,
   type Agendamento,
   type Ausencia,
   type Cliente,
@@ -161,7 +162,8 @@ const paraAgendamento = (item: RawAgendamento): Agendamento => {
     inicio: horaLocal(inicio),
     fim: horaLocal(fim),
     duracaoMinutos: duracao,
-    status: item.status === "pendente" ? "pendente" : "confirmado",
+    // Um estado desconhecido (ou de versões antigas) conta como confirmado.
+    status: STATUS_AGENDAMENTO.find((valor) => valor === item.status) ?? "confirmado",
     observacoes: item.observacoes ?? "",
     lembreteEnviado: item.lembrete_enviado ?? false,
     preco: item.preco === null || item.preco === undefined ? null : Number(item.preco),
